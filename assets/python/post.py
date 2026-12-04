@@ -54,7 +54,7 @@ tags: [documentation,sample]
 # final file format (needs output streamed to markdown(.MD) file right QUICK!)
 # "YYYY-MM-DD-[BLOG_POST_TITLE].md"
 #print("ready to upload/write to file directory")
-fileOutput = open(outFileName, "w") # will write whatever in our format
+fileOutput = open(str(outFileName), "w") # will write whatever in our format
 fileOutput.write(format) # put our format header into our markdown file
 print("")
 comment = ""
