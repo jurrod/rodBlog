@@ -15,9 +15,9 @@ menu:
 social:
 #- {icon: 'twitter', link:    'https://twitter.com/jarrodmasarik'}
 #- {icon: 'instagram', link:  'https://instagram.com/jarrod.masarik'}
-# - {icon: 'envelope', link:   'mailto:jemasarik04@gmail.com'}
-- {icon: 'image',             link: 'polaroid'}
-- {icon: 'linkedin', link:  'https://www.linkedin.com/in/jarrod-masarik-362372220/'}
+#- {icon: 'envelope', link:   'mailto:jemasarik04@gmail.com'}
+- {icon: 'file',             link: 'https://www.jurrod.com/assets/pdf/Jarrod_Masarik.pdf'}
+- {icon: 'linkedin', link:  'https://www.linkedin.com/in/jarrodmasarik/'}
 - {icon: 'github', link:    'https://www.github.com/jurrod'}
 - {icon: 'spotify', link:    'https://open.spotify.com/user/jurrod2001'}
 - {icon: 'home', link:    'https://www.jurrod.com'}
