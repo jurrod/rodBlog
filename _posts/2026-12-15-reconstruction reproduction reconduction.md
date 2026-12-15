@@ -10,7 +10,7 @@ im assembling a narrative where i find bliss
 a storyline that begs my happiness  
 lesbia of luck my main actress  
 memento calling late of fate's first twist  
-ahead of the curve and starved forr the master i serve  
+ahead of the curve and starved for the master i serve  
 notions are unbeatable in a life all-achievable  
 reliant on tools of those less redeemable  
 ill use it softly and kill which be wicked  
