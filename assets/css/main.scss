@@ -1,5 +1,3 @@
----
----
 @font-face {
     font-family: rodIndie;
     src: url("/assets/font/IndieFlower-Regular.ttf");
@@ -34,3 +32,13 @@ $codepen-color: black;
 $rss-color: #ff6600;
 
 @import "-sections-dir";
+
+body {
+    background-image: url("../gif/rain.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+}

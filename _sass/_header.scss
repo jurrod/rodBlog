@@ -24,7 +24,7 @@
   .site-header {
     max-height: 56px;
     width: 95vw;
-    position: fixed;
+    position: absolute;
     background-color: #90909060;
     box-shadow: 0 5px 6px -6px #bbb;
     z-index: 100;
@@ -76,7 +76,7 @@ h4 {
 
   .site-header a {
     text-decoration: none;
-    color: #000000;
+    color: #6e0000;
   }
 .site-header img{
   height: auto;
@@ -87,10 +87,10 @@ h4 {
   padding: 0;
 }
 h4 {
-  opacity: 75%;
-  padding-left: 1vw;
+  opacity: 100%;
+  padding-left: 5vw;
   display: inline;
-  color: #000000;
+  color: #6e0000;
 } 
 }
 
