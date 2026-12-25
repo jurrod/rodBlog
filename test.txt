@@ -1,0 +1,1 @@
+test for mercury application to detect git changes, this file will not persist
