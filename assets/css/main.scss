@@ -1,3 +1,6 @@
+---
+---
+
 @font-face {
     font-family: rodIndie;
     src: url("/assets/font/IndieFlower-Regular.ttf");
@@ -5,6 +8,13 @@
 @font-face {
     font-family: notIndie;
     src: url("/assets/font/Dosis-SemiBold.ttf");
+}
+@font-face {
+  font-family: 'Minecraft';
+  src: url("/assets/font/Monocraft.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 $base-font-family: 'rodIndie';
 $body-font-family: 'notIndie';

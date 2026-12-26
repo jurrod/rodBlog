@@ -150,10 +150,93 @@ h4 {
     //background-color: #f1f1f140;
     color: #000000  ;
   }
-  .dropdown:hover .dropdown-content {
-    display: block;
-  }
+  .dropdown.is-open .dropdown-content {
+  display: block;
+}
   .dropdown:hover .dropbtn {
     background-color: #ffffff04; 
   }
+}
+
+/*
+  Mobile header layout
+*/
+
+@media (max-width: 700px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    float: none;
+
+    width: 100%;
+    height: $header-thickness;
+    max-height: none;
+
+    box-sizing: border-box;
+    padding: 0 12px;
+  }
+
+  .site-header .site-title {
+    display: none;
+  }
+
+  .site-header .site-titleMobile {
+    display: block;
+    opacity: 1;
+    width: auto;
+
+    margin: 0;
+    padding: 0;
+
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .site-header .dropdown {
+    position: relative;
+    float: none;
+    padding: 0;
+  }
+
+  .site-header .dropbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    margin: 0;
+    padding: 0;
+    float: none;
+  }
+
+  .site-header .dropdown-content {
+    top: 100%;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    min-width: 60px;
+
+    background-color: rgba(220, 220, 220, 0.97);
+  }
+
+  .content-wrapper {
+    padding-top: 0;
+  }
+  .site-header .dropdown-content a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  line-height: normal;
+}
 }

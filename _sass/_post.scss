@@ -153,3 +153,69 @@ h1 {
     width: auto;
   }
 }
+
+/*
+  Mobile poem layout
+*/
+
+@media (max-width: 700px) {
+  .post-content {
+    width: auto;
+    box-sizing: border-box;
+
+    margin: 10px 2px;
+    padding: 16px 12px;
+
+    overflow-wrap: anywhere;
+  }
+
+  .post-content h1 {
+    display: block;
+    font-size: 1.8rem;
+    line-height: 1.2;
+
+    margin: 0 0 6px;
+    padding: 0;
+  }
+
+  .post-content .post-date {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    margin: 0 0 16px;
+    padding: 0;
+  }
+
+  .post-content article p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+.post-content article, 
+.post-content article p {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+/*
+  Featured poem photograph
+*/
+
+.post-content .featured-image {
+  margin: 16px 0;
+}
+
+.post-content .featured-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  outline: 2px solid black;
+}
