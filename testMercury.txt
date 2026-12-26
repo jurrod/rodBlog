@@ -3,3 +3,4 @@ test again!
 test for mercury applications
 Mercury fast-forward test
 Mercury consecutive pull test
+Mercury incoming changes test
