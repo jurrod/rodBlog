@@ -1,0 +1,168 @@
+---
+layout: default
+---
+
+<section class="reviews-library">
+
+  <h1>Reviews</h1>
+
+  <p class="reviews-description">
+    A collection of my thoughts on movies, albums,
+    books, games, and other things.
+  </p>
+
+  {% assign reviews = site.reviews | sort: "date" | reverse %}
+
+    <div class="reviews-controls" id="reviews-controls" hidden>
+
+      <input
+        type="search"
+        id="reviews-search"
+        class="reviews-search"
+        placeholder="Search reviews..."
+        aria-label="Search reviews"
+        autocomplete="off"
+      >
+
+      <div class="reviews-filters" id="reviews-filters">
+
+        <button type="button"
+                data-filter="all"
+                class="active"
+                aria-pressed="true">
+          All
+        </button>
+
+        {% assign media_types = reviews | map: "type" | uniq | sort %}
+
+        {% for type in media_types %}
+
+          <button type="button"
+                  data-filter="{{ type | downcase | escape }}"
+                  aria-pressed="false">
+            {{ type | capitalize }}
+          </button>
+
+        {% endfor %}
+
+      </div>
+
+      <div class="reviews-toolbar">
+
+        <p class="reviews-count"
+          id="reviews-count"
+          aria-live="polite">
+          {{ reviews.size }} reviews
+        </p>
+
+        <select id="reviews-sort" aria-label="Sort reviews">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="highest">Highest rated</option>
+          <option value="lowest">Lowest rated</option>
+          <option value="az">Title A-Z</option>
+          <option value="za">Title Z-A</option>
+        </select>
+
+      </div>
+
+    </div>
+
+  <div class="reviews-grid">
+
+    {% for review in reviews %}
+
+      <a
+        class="review-card"
+        href="{{ review.url | relative_url }}"
+        data-title="{{ review.title | escape }}"
+        data-creator="{{ review.creator | escape }}"
+        data-type="{{ review.type | downcase | escape }}"
+        data-year="{{ review.year | escape }}"
+        data-rating="{{ review.rating | escape }}"
+        data-date="{{ review.date | date: '%s' }}"
+        data-genres="{{ review.genres | join: ' ' | escape }}"
+      >
+
+        <div class="review-card-artwork">
+
+            {% capture artwork_url %}
+                {% include review-artwork.html review=review %}
+            {% endcapture %}
+
+            {% assign artwork_url = artwork_url | strip %}
+
+            {% if artwork_url != empty %}
+
+                <img
+                src="{{ artwork_url | escape }}"
+                alt="{{ review.title | escape }}"
+                loading="lazy"
+                decoding="async"
+                onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+                >
+
+                <div class="review-artwork-placeholder" hidden>
+                {{ review.type | capitalize }}
+                </div>
+
+            {% else %}
+
+                <div class="review-artwork-placeholder">
+                {{ review.type | capitalize }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="review-card-details">
+
+          <h2>{{ review.title | escape }}</h2>
+
+          <p class="review-card-creator">
+            {{ review.creator | escape }}
+          </p>
+
+          <p class="review-card-metadata">
+            {{ review.type | capitalize }}
+            &middot;
+            {{ review.year }}
+          </p>
+
+          {% if review.rating != nil %}
+            <span class="review-rating">
+              {{ review.rating }} / 10
+            </span>
+          {% endif %}
+
+        </div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+  <div id="reviews-empty" class="reviews-empty" hidden>
+
+  <h2>No matching reviews</h2>
+
+  <p>Try another search or category.</p>
+
+  <button type="button" id="reviews-reset">
+    Clear filters
+  </button>
+
+</div>
+
+  {% if reviews.size == 0 %}
+    <p>No reviews published yet.</p>
+  {% endif %}
+
+</section>
+
+<script
+  src="{{ '/assets/js/reviews.js' | relative_url }}"
+  defer>
+</script>

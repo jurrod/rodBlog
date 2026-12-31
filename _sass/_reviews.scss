@@ -1,0 +1,449 @@
+/* Review collection */
+
+.reviews-library {
+  margin: 10px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid black;
+  box-sizing: border-box;
+}
+
+.reviews-library h1 {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 2.5rem;
+}
+
+.reviews-description {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.reviews-count {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.75rem;
+  margin-bottom: 20px;
+}
+
+
+/* Review grid */
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(190px, 1fr)
+  );
+  gap: 16px;
+}
+
+.container .review-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px solid black;
+  color: black;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.container .review-card:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.review-card:focus-visible {
+  outline: 3px solid #b01212;
+  outline-offset: 3px;
+}
+
+
+/* Review artwork */
+
+.review-card-artwork {
+  aspect-ratio: 1 / 1;
+  background: rgba(0, 0, 0, 0.08);
+  border-bottom: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.review-card-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
+.review-artwork-placeholder {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+
+/* Review card information */
+
+.review-card-details {
+  padding: 12px;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.review-card-details h2 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #b01212;
+}
+
+.review-card-creator {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.review-card-metadata {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.7rem;
+  margin: 0 0 10px;
+}
+
+.review-rating {
+  display: inline-block;
+  font-family: 'Minecraft', monospace;
+  font-size: 0.85rem;
+  color: #b01212;
+}
+
+
+/* Individual review page */
+
+.review-page {
+  width: 85%;
+  box-sizing: border-box;
+  margin: 10px auto;
+  padding: 24px;
+  background: #ffffffae;
+  border: 2px solid black;
+  overflow-wrap: anywhere;
+}
+
+.review-back-link {
+  display: inline-block;
+  font-family: 'Minecraft', monospace;
+  font-size: 0.75rem;
+  margin-bottom: 24px;
+}
+
+.review-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid black;
+}
+
+.review-cover {
+  display: block;
+  width: 220px;
+  max-width: 40%;
+  height: auto;
+  border: 2px solid black;
+  box-sizing: border-box;
+}
+
+.review-heading-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-heading-details h1 {
+  display: block;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.review-creator {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.review-metadata,
+.review-date {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.75rem;
+}
+
+.review-rating-large {
+  font-size: 1.6rem;
+  margin: 12px 0;
+}
+
+.review-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.review-genres span {
+  border: 1px solid black;
+  padding: 4px 8px;
+  font-family: 'Minecraft', monospace;
+  font-size: 0.65rem;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.review-body,
+.review-body p {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.review-body {
+  padding-top: 20px;
+}
+
+.review-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.review-spoiler-warning {
+  border: 1px solid #b01212;
+  color: #b01212;
+  padding: 12px;
+  margin-top: 20px;
+  font-family: 'Minecraft', monospace;
+  font-size: 0.75rem;
+}
+
+
+/* Mobile review layout */
+
+@media (max-width: 700px) {
+
+  .reviews-library {
+    margin: 10px 2px;
+    padding: 12px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 10px;
+  }
+
+  .review-card-details {
+    padding: 10px;
+  }
+
+  .review-card-details h2 {
+    font-size: 1.25rem;
+  }
+
+  .review-page {
+    width: auto;
+    margin: 10px 2px;
+    padding: 16px 12px;
+  }
+
+  .review-heading {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .review-cover {
+    width: 180px;
+    max-width: 80%;
+  }
+
+  .review-heading-details {
+    width: 100%;
+  }
+
+  .review-heading-details h1 {
+    font-size: 2rem;
+  }
+
+  .review-body,
+  .review-body p {
+    font-size: 0.85rem;
+  }
+
+}
+
+/* External artwork fallback */
+
+.review-card-artwork [hidden],
+.review-page .review-cover[hidden] {
+  display: none;
+}
+
+.review-artwork-placeholder {
+  padding: 12px;
+  text-align: center;
+}
+
+/* Media database attribution */
+
+.review-source {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.review-source a {
+  color: #b01212;
+}
+
+.review-source i {
+  margin-left: 4px;
+}
+
+/* Review search and filtering */
+
+.reviews-controls {
+  margin: 20px 0;
+}
+
+.reviews-search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid black;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.75);
+  color: black;
+  font-family: 'Minecraft', monospace;
+  font-size: 16px;
+}
+
+.reviews-search:focus {
+  outline: 2px solid #b01212;
+  outline-offset: 2px;
+}
+
+.reviews-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.reviews-filters button,
+.reviews-empty button {
+  padding: 9px 12px;
+  border: 2px solid black;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.6);
+  color: black;
+  font-family: 'Minecraft', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.reviews-filters button:hover,
+.reviews-empty button:hover {
+  background: white;
+}
+
+.reviews-filters button.active {
+  background: #b01212;
+  color: white;
+}
+
+.reviews-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews-toolbar .reviews-count {
+  margin: 0;
+}
+
+#reviews-sort {
+  max-width: 100%;
+  padding: 8px;
+  border: 2px solid black;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.75);
+  color: black;
+  font-family: 'Minecraft', monospace;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.reviews-empty {
+  padding: 30px 12px;
+  text-align: center;
+}
+
+.reviews-empty h2 {
+  color: #b01212;
+}
+
+.reviews-empty p {
+  font-family: 'Minecraft', monospace;
+  font-size: 0.8rem;
+}
+
+/* Ensure filtering overrides existing display rules */
+
+.reviews-grid .review-card[hidden],
+.reviews-controls[hidden],
+.reviews-empty[hidden] {
+  display: none;
+}
+
+/* Keyboard accessibility */
+
+.reviews-filters button:focus-visible,
+.reviews-empty button:focus-visible,
+#reviews-sort:focus-visible {
+  outline: 2px solid #b01212;
+  outline-offset: 2px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+  .reviews-filters {
+    gap: 6px;
+  }
+
+  .reviews-filters button {
+    padding: 10px;
+    font-size: 0.7rem;
+    min-height: 44px;
+  }
+
+  .reviews-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #reviews-sort {
+    min-height: 44px;
+  }
+
+  .reviews-search {
+    min-height: 44px;
+  }
+
+}

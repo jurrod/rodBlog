@@ -1,0 +1,126 @@
+---
+layout: default
+---
+
+<div class="review-page">
+
+  <a
+    class="review-back-link"
+    href="{{ '/reviews/' | relative_url }}"
+  >
+    &larr; All Reviews
+  </a>
+
+  <div class="review-heading">
+
+    {% if page.image and page.image != empty %}
+
+      {% capture artwork_url %}
+        {% include review-artwork.html review=page %}
+      {% endcapture %}
+
+      {% assign artwork_url = artwork_url | strip %}
+
+      {% if artwork_url != empty %}
+
+        <img
+          class="review-cover"
+          src="{{ artwork_url | escape }}"
+          alt="{{ page.title | escape }}"
+          decoding="async"
+          onerror="this.hidden=true;"
+        >
+
+      {% endif %}
+
+    {% endif %}
+
+    <div class="review-heading-details">
+
+      <h1>{{ page.title | escape }}</h1>
+
+      <p class="review-creator">
+        {{ page.creator | escape }}
+      </p>
+
+      <p class="review-metadata">
+        {{ page.type | capitalize }}
+        &middot;
+        {{ page.year }}
+      </p>
+
+      {% if page.rating != nil %}
+
+        <div class="review-rating review-rating-large">
+          {{ page.rating }} / 10
+        </div>
+
+      {% endif %}
+
+      {% if page.genres %}
+
+        <div class="review-genres">
+
+          {% for genre in page.genres %}
+
+            <span>{{ genre | escape }}</span>
+
+          {% endfor %}
+
+        </div>
+
+      {% endif %}
+
+      <p class="review-date">
+        Reviewed {{ page.date | date: "%B %d, %Y" }}
+      </p>
+
+      {% if page.source and page.source_url %}
+
+      <p class="review-source">
+
+        Media information:
+
+        <a
+          href="{{ page.source_url | escape }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {% case page.source %}
+            {% when 'tmdb' %}
+              TMDB
+            {% when 'musicbrainz' %}
+              MusicBrainz
+            {% when 'openlibrary' %}
+              Open Library
+            {% when 'igdb' %}
+              IGDB
+            {% else %}
+              {{ page.source | escape }}
+          {% endcase %}
+          <i class="fa fa-external-link" aria-hidden="true"></i>
+        </a>
+
+      </p>
+
+    {% endif %}
+
+    </div>
+
+  </div>
+
+  {% if page.spoilers == true %}
+
+    <div class="review-spoiler-warning">
+      Warning: This review contains spoilers.
+    </div>
+
+  {% endif %}
+
+  <article class="review-body">
+
+    {{ content }}
+
+  </article>
+
+</div>

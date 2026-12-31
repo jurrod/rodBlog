@@ -1,0 +1,5 @@
+{%- if include.review.image and include.review.image != empty -%}
+  {{- include.review.image | prepend: '/assets/img/reviews/' | relative_url -}}
+{%- elsif include.review.image_url and include.review.image_url != empty -%}
+  {{- include.review.image_url -}}
+{%- endif -%}

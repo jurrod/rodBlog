@@ -7,9 +7,9 @@ disqus:
 google-ID: 'UA-112060364-2'
 
 menu:
-# - {name: 'theBlog',       url: 'sample-posts'}
-# - {name: 'About',              url: 'about'}
-#- {name: 'Contact',            url: 'contact'}
+menu:
+  - {name: 'Poems', url: ''}
+  - {name: 'Reviews', url: 'reviews/'}
 
 # Available social icons are powered by Font Awesome, so you can use any icon that they offer
 social:
