@@ -5,7 +5,7 @@
 .site-header {
   max-height: 56px;
   width: $container-width;
-  position: fixed;
+  position: relative;
   background-color: #0000002c;
   box-shadow: 0 5px 6px -6px #bbb;
   z-index: 100;
