@@ -20,7 +20,7 @@ social:
 - {icon: 'linkedin', link:  'https://www.linkedin.com/in/jarrodmasarik/'}
 - {icon: 'github', link:    'https://www.github.com/jurrod'}
 - {icon: 'spotify', link:    'https://open.spotify.com/user/jurrod2001'}
-- {icon: 'home', link:    'https://www.jurrod.com'}
+# - {icon: 'home', link:    'https://www.jurrod.com'}
 
 # Customize site text
 pagination:
