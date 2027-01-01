@@ -1,0 +1,39 @@
+---
+layout: default
+---
+
+<section class="polaroid-page">
+
+  <a class="polaroid-back"
+     href="{{ '/gallery/' | relative_url }}">
+    ← Back to Gallery
+  </a>
+
+  <figure class="polaroid-card">
+
+    <div class="polaroid-photo">
+
+      <img
+        src="{{ page.image | prepend: '/assets/img/gallery/' | relative_url }}"
+        alt="{{ page.title | default: 'Gallery photograph' | escape }}"
+      >
+
+    </div>
+
+    <figcaption class="polaroid-caption">
+
+      {% if page.title and page.title != empty %}
+        <div class="polaroid-title">
+          {{ page.title | escape }}
+        </div>
+      {% endif %}
+
+      <div class="polaroid-date">
+        {{ page.date | date: "%B %d, %Y" }}
+      </div>
+
+    </figcaption>
+
+  </figure>
+
+</section>

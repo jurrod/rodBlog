@@ -1,0 +1,53 @@
+---
+layout: default
+---
+
+<section class="polaroid-gallery">
+
+  <h1 class="gallery-title">Gallery</h1>
+
+  {% assign polaroids = site.polaroids | sort: "date" | reverse %}
+
+  <div class="polaroid-grid">
+
+    {% for polaroid in polaroids %}
+
+      <a class="polaroid-card"
+         href="{{ polaroid.url | relative_url }}">
+
+        <div class="polaroid-photo">
+
+          <img
+            src="{{ polaroid.image | prepend: '/assets/img/gallery/' | relative_url }}"
+            alt="{{ polaroid.title | default: 'Gallery photograph' | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+
+        </div>
+
+        <div class="polaroid-caption">
+
+          {% if polaroid.title and polaroid.title != empty %}
+            <div class="polaroid-title">
+              {{ polaroid.title | escape }}
+            </div>
+          {% endif %}
+
+          <div class="polaroid-date">
+            {{ polaroid.date | date: "%B %d, %Y" }}
+          </div>
+
+        </div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+  {% if polaroids.size == 0 %}
+    <p class="gallery-empty">No photographs yet.</p>
+  {% endif %}
+
+</section>
